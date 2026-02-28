@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>暗夜星图 - 寻觅中国最美星空</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Sidebar / Controls -->
+      <div id="panel" class="panel glass">
+        <div class="panel-header">
+          <h1>暗夜星图</h1>
+          <p>寻觅中国最美星空，计算最快驾车路线</p>
+        </div>
+
+        <div class="input-group">
+          <label for="location-input">你的位置 (点击地图或输入)</label>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="location-input"
+              placeholder="输入城市、地址或点击地图..."
+            />
+            <button id="search-btn" class="icon-button" title="搜索">
+              &#x1F50D;
+            </button>
+            <button id="locate-btn" class="icon-button" title="定位我">
+              &#x1F4CD;
+            </button>
+          </div>
+        </div>
+
+        <div class="input-group" style="margin-top: 15px;">
+          <label for="sqm-slider" style="display: flex; justify-content: space-between;">
+            <span>寻找的最低暗夜纯净度 (SQM)</span>
+            <span id="sqm-slider-value" style="color: #38bdf8; font-weight: bold;">21.0</span>
+          </label>
+          <input type="range" id="sqm-slider" min="18.0" max="22.0" step="0.1" value="21.0" style="width: 100%; margin-top: 8px;" />
+          <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #64748b; margin-top: 5px;">
+             <span>18.0 (城市郊区)</span>
+             <span>21.0 (银河清晰)</span>
+             <span>22.0 (极限纯净)</span>
+          </div>
+        </div>
+
+        <div class="status-box" id="status-message">
+          <span class="status-icon">✨</span>
+          <span class="status-text"
+            >请选择起点，我们将为您寻找最近的暗夜观测点。</span
+          >
+        </div>
+
+        <div id="result-card" class="result-card hidden">
+          <div class="result-header">
+            <h3>距离您最近的观星点：</h3>
+            <h2 id="destination-name" class="highlight-text">阿里暗夜公园</h2>
+          </div>
+
+          <div class="metrics">
+            <div class="metric">
+              <span class="metric-value" id="drive-time">--</span>
+              <span class="metric-label">驾车时间</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value" id="drive-distance">--</span>
+              <span class="metric-label">路线距离</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value" id="sqm-value">--</span>
+              <span class="metric-label">SQM 估值</span>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="nav-btn" class="primary-button">查看完整路线</button>
+          </div>
+        </div>
+
+        <div id="loader" class="loader hidden">
+          <div class="spinner"></div>
+          <p>正在规划最佳路线...</p>
+        </div>
+      </div>
+
+      <!-- Map Container -->
+      <div id="map"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
